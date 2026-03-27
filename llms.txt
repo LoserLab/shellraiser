@@ -1,0 +1,53 @@
+# shellraiser
+
+> Terminal themes that go hard. Four handcrafted aesthetics for macOS Terminal.app.
+
+shellraiser is an open-source terminal theme system for macOS. It installs custom color profiles, zsh prompts, splash screens, themed command aliases, and utility functions into Terminal.app.
+
+## Themes
+
+- **1UP**: Retro arcade aesthetic. Phosphor green on CRT dark. Heart-based prompt, HI-SCORE git counter, game command aliases (save, quickload, bossfight, rage).
+- **MUJI**: Minimalist calm. Warm cream on paper dark. Coffee cup splash screen, cloud prompt, journal-style utilities (gather, wellness, notice, countdown).
+- **NEON**: Cyberpunk hacker. Neon cyan and hot pink on deep blue. Boot sequence splash, lambda prompt, hacker commands (scan, probe, netscan, diagnostics, alert).
+- **SHIBUYA**: Vaporwave nostalgia. Pink/cyan/lilac on deep purple. Japanese text splash, sunset aesthetics (drift, radio, vibes, palm, dream).
+
+## Install
+
+```bash
+git clone https://github.com/LoserLab/shellraiser.git
+cd shellraiser
+./install.sh
+```
+
+Interactive theme picker runs automatically. Pass a theme name to skip: `./install.sh neon`
+
+## Switch themes
+
+```bash
+shellraiser shibuya
+```
+
+Also available via Terminal.app menu: Shell > New Window > [theme name]
+
+## Uninstall
+
+```bash
+./uninstall.sh
+```
+
+## Requirements
+
+- macOS with Terminal.app
+- zsh (default shell since macOS Catalina)
+
+## How it works
+
+Each theme = a .terminal profile (colors, font, cursor) + a theme.zsh (prompt, splash, aliases, utilities). The installer backs up existing config, imports all profiles into Terminal.app, and sources the chosen theme in .zshrc. Nothing installed globally. Clean uninstall.
+
+## Author
+
+Built by [heathen](https://x.com/heathenft)
+
+## License
+
+MIT
