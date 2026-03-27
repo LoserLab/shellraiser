@@ -42,6 +42,7 @@ if [[ -z "$THEME_NAME" ]]; then
     echo "  ${G}${B}2)${X}  ${Y}MUJI${X}      ${D}minimalist    //  warm cream, paper texture${X}"
     echo "  ${G}${B}3)${X}  ${C}NEON${X}      ${D}cyberpunk     //  cyan + pink, matrix rain${X}"
     echo "  ${G}${B}4)${X}  ${P}SHIBUYA${X}   ${D}vaporwave     //  sunset gradients, dreamy${X}"
+    echo "  ${G}${B}5)${X}  ${R}PINHEAD${X}   ${D}horror        //  blood red, chains, suffering${X}"
     echo ""
     printf "  ${Y}▸${X} Enter number or name: "
     read -r choice
@@ -51,6 +52,7 @@ if [[ -z "$THEME_NAME" ]]; then
         2|muji|MUJI)     THEME_NAME="muji" ;;
         3|neon|NEON)     THEME_NAME="neon" ;;
         4|shibuya|SHIBUYA) THEME_NAME="shibuya" ;;
+        5|pinhead|PINHEAD) THEME_NAME="pinhead" ;;
         *)
             # Try it as a direct theme name
             if [[ -d "$SR_DIR/themes/$choice" ]]; then
@@ -167,6 +169,7 @@ case "$THEME_NAME" in
     muji)    HELP_CMD="mujihelp" ;;
     neon)    HELP_CMD="neonhelp" ;;
     shibuya) HELP_CMD="shibuyahelp" ;;
+    pinhead) HELP_CMD="pinheadhelp" ;;
     *)       HELP_CMD="help" ;;
 esac
 

@@ -1,11 +1,12 @@
 # shellraiser
 
-> Your terminal is boring. Fix that.
+> Your terminal is boring. Fix that shit.
 
-shellraiser is a terminal theme system for macOS. Four handcrafted aesthetics for Terminal.app, each with custom color profiles, zsh prompts, splash screens, themed command aliases, and utility functions. Named after the horror classic.
+shellraiser is a terminal theme system for macOS. Five handcrafted aesthetics for Terminal.app, each with custom color profiles, zsh prompts, splash screens, themed command aliases, and utility functions. Named after the horror classic Hellraiser.
 
 ## Themes
 
+- **PINHEAD**: Horror. The flagship theme. Blood red on void black. Puzzle box ASCII art, bone white text, suffering-themed commands (bind, devour, torment, suffering, lament).
 - **1UP**: Retro arcade. Phosphor green on CRT dark. Heart prompt, HI-SCORE git counter, game commands (save, quickload, bossfight, rage).
 - **MUJI**: Minimalist. Warm cream on paper dark. Coffee cup splash, cloud prompt, calm commands (gather, wellness, notice, countdown).
 - **NEON**: Cyberpunk. Neon cyan and hot pink on deep blue. Boot sequence splash, lambda prompt, hacker commands (scan, probe, netscan, diagnostics, alert).
@@ -19,9 +20,9 @@ cd shellraiser
 ./install.sh
 ```
 
-Interactive picker runs automatically. Pass a theme name to skip: `./install.sh neon`
+Interactive picker runs automatically. Pass a theme name to skip: `./install.sh pinhead`
 
-All four profiles import into Terminal.app. Switch via `shellraiser <theme>` or Shell > New Window menu.
+All five profiles import into Terminal.app. Switch via `shellraiser <theme>` or Shell > New Window menu.
 
 ## Uninstall
 
@@ -33,10 +34,6 @@ All four profiles import into Terminal.app. Switch via `shellraiser <theme>` or 
 
 - macOS with Terminal.app
 - zsh (default since macOS Catalina)
-
-## How it works
-
-Each theme = .terminal profile (colors, font, cursor) + theme.zsh (prompt, splash, aliases, utilities). Installer backs up existing config, imports profiles, sources theme in .zshrc. Nothing global. Clean uninstall.
 
 ## Author
 

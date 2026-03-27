@@ -1,12 +1,15 @@
 # shellraiser
 
-Your terminal is boring. Fix that.
+Your terminal is boring. Fix that shit.
 
-Four themed shells for macOS Terminal.app. Each one rewires your prompt, colors, splash screen, and commands into something that actually looks like you give a damn.
+Five themed shells for macOS Terminal.app. Each one rewires your prompt, colors, splash screen, and commands into something that actually looks like you give a damn.
 
 No electron apps. No config files to babysit. Just run the installer and pick your poison.
 
 ## The Themes
+
+**PINHEAD** // horror
+Blood red on void black. The flagship. Puzzle box ASCII art. Bone white text. Commands named after suffering: `bind`, `devour`, `torment`, `suffering`, `lament`. "We have such sights to show you."
 
 **1UP** // retro arcade
 Phosphor green on pitch black. Three hearts for a prompt. Your git commits are a HI-SCORE. Commands named like a game because your terminal should feel like one: `save`, `quickload`, `bossfight`, `rage`.
@@ -18,7 +21,7 @@ Warm cream on dark paper. Coffee cup splash. Cloud prompt. For the person who wa
 Cyan and hot pink on void blue. Boot sequence. Lambda prompt. Your terminal pretends it's jacked into a mainframe. `scan`, `probe`, `netscan`, `diagnostics`, `alert`.
 
 **SHIBUYA** // vaporwave
-Pink, lilac, cyan on deep purple. Japanese text splash. Palm trees. Sunset gradient ASCII. Pure aesthetic overload. `drift`, `radio`, `vibes`, `palm`, `dream`.
+Pink, cyan, lilac on deep purple. Japanese text splash. Palm trees. Sunset gradient ASCII. Pure aesthetic overload. `drift`, `radio`, `vibes`, `palm`, `dream`.
 
 ## Install
 
@@ -28,15 +31,15 @@ cd shellraiser
 ./install.sh
 ```
 
-Picker shows all four. Choose one. Done.
+Picker shows all five. Choose one. Done.
 
 Skip the menu if you already know what you want:
 
 ```bash
-./install.sh neon
+./install.sh pinhead
 ```
 
-All four profiles get loaded into Terminal.app. Switch anytime from **Shell > New Window** in the menu bar.
+All five profiles get loaded into Terminal.app. Switch anytime from **Shell > New Window** in the menu bar.
 
 **Requires:** macOS, Terminal.app, zsh.
 
@@ -45,7 +48,7 @@ All four profiles get loaded into Terminal.app. Switch anytime from **Shell > Ne
 `shellraiser` command works from anywhere after install:
 
 ```bash
-shellraiser shibuya
+shellraiser pinhead
 ```
 
 No args shows your current theme and what's available.
@@ -63,24 +66,25 @@ Puts everything back exactly how it was. Your old config is backed up.
 Each theme has its own help:
 
 ```
+pinheadhelp   # PINHEAD
 gamehelp      # 1UP
 mujihelp      # MUJI
 neonhelp      # NEON
 shibuyahelp   # SHIBUYA
 ```
 
-Same functionality, different names. Because a cyberpunk terminal shouldn't call things the same as a minimalist one.
+Same functionality, different names. Because a horror terminal shouldn't call things the same as a minimalist one.
 
-| | 1UP | MUJI | NEON | SHIBUYA |
-|---|---|---|---|---|
-| List files | `look` | `look` | `scan` | `look` |
-| Open Finder | `loot` | `gather` | `extract` | `open_here` |
-| Change dir | `warp` | `go` | `jack` | `drift` |
-| Git commit | `save` | `save` | `commit` | `save` |
-| Git status | `score` | `status` | `gitstat` | `gitstatus` |
-| System info | `hp` | `sip` | `sysinfo` | `specs` |
-| Health bars | `stats` | `wellness` | `diagnostics` | `vibes` |
-| Timer | `countdown` | `countdown` | `countdown` | `countdown` |
+| | PINHEAD | 1UP | MUJI | NEON | SHIBUYA |
+|---|---|---|---|---|---|
+| List files | `look` | `look` | `look` | `scan` | `look` |
+| Open Finder | `open_box` | `loot` | `gather` | `extract` | `open_here` |
+| Change dir | `wander` | `warp` | `go` | `jack` | `drift` |
+| Git commit | `bind` | `save` | `save` | `commit` | `save` |
+| Git status | `ledger` | `score` | `status` | `gitstat` | `gitstatus` |
+| System info | `flesh` | `hp` | `sip` | `sysinfo` | `specs` |
+| Health bars | `pain` | `stats` | `wellness` | `diagnostics` | `vibes` |
+| Timer | `countdown` | `countdown` | `countdown` | `countdown` | `countdown` |
 
 ## How It Works
 

@@ -37,6 +37,7 @@ if [[ -z "$THEME_NAME" ]]; then
     echo "    ${Y}muji${X}      ${D}minimalist${X}"
     echo "    ${C}neon${X}      ${D}cyberpunk${X}"
     echo "    ${P}shibuya${X}   ${D}vaporwave${X}"
+    echo "    ${R}pinhead${X}   ${D}horror${X}"
     echo ""
     echo "  ${D}switch:${X} ${G}shellraiser <theme-name>${X}"
     echo ""
