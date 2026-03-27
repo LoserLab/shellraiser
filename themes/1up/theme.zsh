@@ -67,7 +67,7 @@ alias quickload='git stash pop'
 alias load='git checkout'
 alias score='echo "${_TV_GOLD}▸ SCORE${_TV_RESET}"; echo "  COMMITS: $(git rev-list --count HEAD 2>/dev/null || echo 0)"; echo "  BRANCH:  $(git branch --show-current 2>/dev/null || echo none)"; echo "  STATUS:  $(git status --short 2>/dev/null | wc -l | tr -d " ") modified"'
 alias rage='git reset --hard HEAD'
-alias credits='echo "${_TV_GOLD}▸ CREDITS${_TV_RESET}"; echo "  Theme: 1UP by termvibe"; echo "  ${_TV_DIM}github.com/termvibe${_TV_RESET}"'
+alias credits='echo "${_TV_GOLD}▸ CREDITS${_TV_RESET}"; echo "  Theme: 1UP by heathen"; echo "  ${_TV_DIM}x.com/heathenft${_TV_RESET}"'
 
 # ── Utility Functions ──
 

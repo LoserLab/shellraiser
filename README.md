@@ -93,6 +93,10 @@ The installer backs up your existing config, imports all profiles into Terminal.
 
 Open any file in `preview/` in a browser to see animated demos of each theme.
 
+## Author
+
+Built by [heathen](https://x.com/heathenft)
+
 ## License
 
 MIT

@@ -70,7 +70,7 @@ alias unstash='git stash pop'
 alias branch='git checkout'
 alias status='echo "${_TV_GOLD}▸ project${_TV_RESET}"; echo "  commits: $(git rev-list --count HEAD 2>/dev/null || echo 0)"; echo "  branch:  $(git branch --show-current 2>/dev/null || echo none)"; echo "  changes: $(git status --short 2>/dev/null | wc -l | tr -d " ") files"'
 alias undo='git reset --soft HEAD~1'
-alias about='echo "${_TV_GOLD}▸ about${_TV_RESET}"; echo "  Theme: muji by termvibe"; echo "  ${_TV_DIM}github.com/termvibe${_TV_RESET}"'
+alias about='echo "${_TV_GOLD}▸ about${_TV_RESET}"; echo "  Theme: muji by heathen"; echo "  ${_TV_DIM}x.com/heathenft${_TV_RESET}"'
 
 # ── Utility Functions ──
 

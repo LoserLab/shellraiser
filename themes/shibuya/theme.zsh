@@ -71,7 +71,7 @@ alias unstash='git stash pop'
 alias checkout='git checkout'
 alias gitstatus='echo "${_TV_LILAC}▸ R E P O${_TV_RESET}"; echo "  COMMITS: $(git rev-list --count HEAD 2>/dev/null || echo 0)"; echo "  BRANCH:  $(git branch --show-current 2>/dev/null || echo none)"; echo "  CHANGES: $(git status --short 2>/dev/null | wc -l | tr -d " ") files"'
 alias undo='git reset --soft HEAD~1'
-alias credits='echo "${_TV_PINK}▸ C R E D I T S${_TV_RESET}"; echo "  Theme: SHIBUYA by termvibe"; echo "  ${_TV_DIM}github.com/termvibe${_TV_RESET}"'
+alias credits='echo "${_TV_PINK}▸ C R E D I T S${_TV_RESET}"; echo "  Theme: SHIBUYA by heathen"; echo "  ${_TV_DIM}x.com/heathenft${_TV_RESET}"'
 
 # ── Utility Functions ──
 
