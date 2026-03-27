@@ -214,6 +214,15 @@
 	<string>MUJI</string>
 	<key>rowCount</key>
 	<integer>30</integer>
+	<key>shellVariables</key>
+	<array>
+		<dict>
+			<key>name</key>
+			<string>SHELLRAISER_PROFILE</string>
+			<key>value</key>
+			<string>muji</string>
+		</dict>
+	</array>
 	<key>type</key>
 	<string>Window Settings</string>
 </dict>

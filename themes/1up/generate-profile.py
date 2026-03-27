@@ -84,6 +84,11 @@ profile = {
 
     # Text
     "BlinkText": False,
+
+    # Set env var so .zshrc knows which profile opened this window
+    "shellVariables": [
+        {"name": "SHELLRAISER_PROFILE", "value": "1up"},
+    ],
 }
 
 # Add colors

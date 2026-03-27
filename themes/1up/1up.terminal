@@ -214,6 +214,15 @@
 	<string>1UP</string>
 	<key>rowCount</key>
 	<integer>30</integer>
+	<key>shellVariables</key>
+	<array>
+		<dict>
+			<key>name</key>
+			<string>SHELLRAISER_PROFILE</string>
+			<key>value</key>
+			<string>1up</string>
+		</dict>
+	</array>
 	<key>type</key>
 	<string>Window Settings</string>
 </dict>
