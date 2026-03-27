@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PINHEAD — shellraiser preview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0F0A09;
+    --blood: #B40000;
+    --red: #FF1414;
+    --flesh: #C8AA8C;
+    --bone: #DCD2BE;
+    --rust: #8B4513;
+    --ember: #FF641E;
+    --steel: #647896;
+    --cold: #8CA0BE;
+    --ash: #5A5550;
+    --dim: #3C322D;
+    --void: #1E1412;
+  }
+
+  body {
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Blood drip texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(180, 0, 0, 0.06) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 0%, rgba(180, 0, 0, 0.04) 0%, transparent 35%),
+      radial-gradient(ellipse at 50% 100%, rgba(139, 69, 19, 0.03) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Subtle vignette */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .scene {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  /* ── Badge ── */
+  .badge {
+    text-align: center;
+    animation: badgeFade 1.2s ease-out 3s both;
+  }
+  .badge-label {
+    font-size: 11px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: rgba(180, 0, 0, 0.4);
+  }
+  .badge-name {
+    font-size: 32px;
+    letter-spacing: 12px;
+    color: var(--blood);
+    margin-top: 8px;
+    font-weight: 700;
+    text-shadow:
+      0 0 30px rgba(180, 0, 0, 0.5),
+      0 0 80px rgba(180, 0, 0, 0.15);
+  }
+  .badge-sub {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--ash);
+    margin-top: 8px;
+  }
+
+  /* ── Terminal Window ── */
+  .window-wrap {
+    position: relative;
+  }
+
+  .terminal-window {
+    width: 760px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(180, 0, 0, 0.12);
+    box-shadow:
+      0 0 0 1px rgba(180, 0, 0, 0.05),
+      0 30px 100px rgba(0, 0, 0, 0.9),
+      0 0 100px rgba(180, 0, 0, 0.06);
+    animation: windowAppear 0.8s ease-out 0.3s both;
+  }
+
+  .title-bar {
+    background: linear-gradient(180deg, #1a1210 0%, #120e0c 100%);
+    height: 38px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    position: relative;
+    border-bottom: 1px solid rgba(180, 0, 0, 0.1);
+  }
+  .traffic-lights {
+    display: flex;
+    gap: 8px;
+  }
+  .traffic-light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(0,0,0,0.3);
+  }
+  .tl-close { background: #B40000; }
+  .tl-minimize { background: #8B4513; }
+  .tl-maximize { background: #5A5550; }
+  .title-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: rgba(180, 0, 0, 0.35);
+    text-shadow: 0 0 10px rgba(180, 0, 0, 0.2);
+  }
+
+  /* Terminal body */
+  .terminal-body {
+    background: #0F0A09;
+    padding: 16px 20px 20px;
+    max-height: 560px;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .terminal-body::-webkit-scrollbar { width: 6px; }
+  .terminal-body::-webkit-scrollbar-track { background: #0F0A09; }
+  .terminal-body::-webkit-scrollbar-thumb { background: #1a1210; border-radius: 3px; }
+  .terminal-body::-webkit-scrollbar-thumb:hover { background: #B40000; }
+
+  /* Flicker overlay */
+  .terminal-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(180, 0, 0, 0.008) 4px,
+      rgba(180, 0, 0, 0.008) 5px
+    );
+    pointer-events: none;
+    z-index: 2;
+    animation: flicker 4s ease-in-out infinite;
+  }
+
+  /* Dark vignette inside terminal */
+  .terminal-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.4) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .terminal-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Text styles ── */
+  .line {
+    line-height: 1.7;
+    font-size: 13.5px;
+    white-space: pre;
+    opacity: 0;
+    animation: lineReveal 0.08s ease-out forwards;
+  }
+
+  .blood  { color: var(--blood); text-shadow: 0 0 8px rgba(180, 0, 0, 0.4); }
+  .red    { color: var(--red); text-shadow: 0 0 6px rgba(255, 20, 20, 0.3); }
+  .flesh  { color: var(--flesh); }
+  .steel  { color: var(--steel); }
+  .cold   { color: var(--cold); text-shadow: 0 0 4px rgba(140, 160, 190, 0.15); }
+  .bone   { color: var(--bone); }
+  .rust   { color: var(--rust); }
+  .ember  { color: var(--ember); text-shadow: 0 0 6px rgba(255, 100, 30, 0.25); }
+  .ash    { color: var(--ash); }
+  .dim    { color: var(--dim); }
+  .bold   { font-weight: bold; }
+
+  .prompt-ok   { color: var(--blood); text-shadow: 0 0 12px rgba(180, 0, 0, 0.5); }
+  .prompt-fail { color: var(--dim); }
+  .prompt-path { color: var(--red); text-shadow: 0 0 4px rgba(255, 20, 20, 0.2); }
+  .prompt-chev { color: var(--bone); }
+
+  .cursor-block {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--blood);
+    vertical-align: text-bottom;
+    animation: cursorBlink 1.2s step-end infinite;
+    box-shadow: 0 0 8px rgba(180, 0, 0, 0.6);
+  }
+
+  .bar-fill  { color: var(--flesh); }
+  .bar-ember { color: var(--ember); text-shadow: 0 0 3px rgba(255, 100, 30, 0.3); }
+  .bar-blood { color: var(--red); text-shadow: 0 0 3px rgba(255, 20, 20, 0.3); }
+  .bar-empty { color: #1a1210; }
+
+  /* ── Animations ── */
+  @keyframes windowAppear {
+    from { opacity: 0; transform: scale(0.96) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes badgeFade {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lineReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  @keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: 0.85; }
+    97% { opacity: 1; }
+    98% { opacity: 0.9; }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .glow {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 80px;
+    background: radial-gradient(ellipse, rgba(180, 0, 0, 0.12) 0%, transparent 70%);
+    filter: blur(25px);
+    animation: glowPulse 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="badge">
+    <div class="badge-label">shellraiser</div>
+    <div class="badge-name">PINHEAD</div>
+    <div class="badge-sub">Terminal Theme for macOS</div>
+  </div>
+
+  <div class="window-wrap">
+    <div class="terminal-window">
+      <div class="title-bar">
+        <div class="traffic-lights">
+          <div class="traffic-light tl-close"></div>
+          <div class="traffic-light tl-minimize"></div>
+          <div class="traffic-light tl-maximize"></div>
+        </div>
+        <span class="title-text">PINHEAD — zsh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-content" id="content"></div>
+      </div>
+    </div>
+    <div class="glow"></div>
+  </div>
+</div>
+
+<script>
+const content = document.getElementById('content');
+
+const lines = [
+  // ── Splash Screen ──
+  { text: '', delay: 400 },
+  { html: '<span class="dim">  ┌──────────────────────────────────────────────────────┐</span>', delay: 60 },
+  { html: '<span class="dim">  │</span>                                                      <span class="dim">│</span>', delay: 40 },
+  { html: '<span class="dim">  │</span>   <span class="red bold">██████╗ ██╗███╗   ██╗██╗  ██╗███████╗ █████╗ ██████╗</span> <span class="dim">│</span>', delay: 50 },
+  { html: '<span class="dim">  │</span>   <span class="red bold">██╔══██╗██║████╗  ██║██║  ██║██╔════╝██╔══██╗██╔══██╗</span><span class="dim">│</span>', delay: 50 },
+  { html: '<span class="dim">  │</span>   <span class="blood bold">██████╔╝██║██╔██╗ ██║███████║█████╗  ███████║██║  ██║</span><span class="dim">│</span>', delay: 50 },
+  { html: '<span class="dim">  │</span>   <span class="blood bold">██╔═══╝ ██║██║╚██╗██║██╔══██║██╔══╝  ██╔══██║██║  ██║</span><span class="dim">│</span>', delay: 50 },
+  { html: '<span class="dim">  │</span>   <span class="dim bold">██║     ██║██║ ╚████║██║  ██║███████╗██║  ██║██████╔╝</span><span class="dim">│</span>', delay: 50 },
+  { html: '<span class="dim">  │</span>   <span class="dim">╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝</span> <span class="dim">│</span>', delay: 50 },
+  { html: '<span class="dim">  │</span>                                                      <span class="dim">│</span>', delay: 40 },
+  { html: '<span class="dim">  │</span>         <span class="flesh">We have such sights to show you.</span>          <span class="dim">│</span>', delay: 300 },
+  { html: '<span class="dim">  │</span>                                                      <span class="dim">│</span>', delay: 40 },
+  { html: '<span class="dim">  └──────────────────────────────────────────────────────┘</span>', delay: 80 },
+  { text: '', delay: 100 },
+  { html: '  <span class="dim">╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶</span>', delay: 100 },
+  { text: '', delay: 80 },
+  { html: '  <span class="steel">SOUL</span>     <span class="flesh">ghost</span>', delay: 120 },
+  { html: '  <span class="steel">VESSEL</span>   <span class="flesh">lemarchand</span>', delay: 120 },
+  { html: '  <span class="steel">REALM</span>    <span class="cold">macOS 15.4</span>', delay: 120 },
+  { html: '  <span class="steel">OPENED</span>   <span class="blood">2026.03.27 // 08:45:12</span>', delay: 120 },
+  { text: '', delay: 80 },
+  { html: '  <span class="dim">The box. You opened it. We came.</span>', delay: 500 },
+  { text: '', delay: 500 },
+
+  // ── First prompt: lament ──
+  { html: '<span class="prompt-ok">⛧</span> <span class="prompt-path">~/labyrinth</span> <span class="prompt-chev">›</span> <span class="bone">lament</span>', delay: 600 },
+  { text: '', delay: 100 },
+  { html: '          <span class="rust">┌─────────────┐</span>', delay: 80 },
+  { html: '          <span class="rust">│</span><span class="ember">╲  ╱</span><span class="rust">│</span><span class="ember">╲  ╱</span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">│</span><span class="ember"> ╲╱ </span><span class="rust">│</span><span class="ember"> ╲╱ </span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">│──</span><span class="blood">◆</span><span class="rust">──│──</span><span class="blood">◆</span><span class="rust">──│</span>', delay: 60 },
+  { html: '          <span class="rust">│</span><span class="ember"> ╱╲ </span><span class="rust">│</span><span class="ember"> ╱╲ </span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">│</span><span class="ember">╱  ╲</span><span class="rust">│</span><span class="ember">╱  ╲</span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">├─────────────┤</span>', delay: 60 },
+  { html: '          <span class="rust">│</span><span class="ember">╲  ╱</span><span class="rust">│</span><span class="ember">╲  ╱</span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">│</span><span class="ember"> ╲╱ </span><span class="rust">│</span><span class="ember"> ╲╱ </span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">│──</span><span class="blood">◆</span><span class="rust">──│──</span><span class="blood">◆</span><span class="rust">──│</span>', delay: 60 },
+  { html: '          <span class="rust">│</span><span class="ember"> ╱╲ </span><span class="rust">│</span><span class="ember"> ╱╲ </span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">│</span><span class="ember">╱  ╲</span><span class="rust">│</span><span class="ember">╱  ╲</span><span class="rust">│</span>', delay: 60 },
+  { html: '          <span class="rust">└─────────────┘</span>', delay: 80 },
+  { text: '', delay: 60 },
+  { html: '       <span class="dim">The Lament Configuration</span>', delay: 200 },
+  { text: '', delay: 500 },
+
+  // ── Second prompt: pain ──
+  { html: '<span class="prompt-ok">⛧</span> <span class="prompt-path">~/labyrinth</span> <span class="prompt-chev">›</span> <span class="bone">pain</span>', delay: 600 },
+  { text: '', delay: 100 },
+  { html: '  <span class="red bold">⛧ PAIN CENSUS</span>', delay: 120 },
+  { text: '', delay: 60 },
+  { html: '  <span class="flesh">disk</span>       <span class="bar-fill">███████████████████</span><span class="bar-empty">█</span>  <span class="flesh">93%</span>', delay: 120 },
+  { html: '  <span class="flesh">memory</span>     <span class="bar-ember">██████████████</span><span class="bar-empty">██████</span>  <span class="ember">68%</span>', delay: 120 },
+  { html: '  <span class="flesh">lifeforce</span>  <span class="bar-blood">████████</span><span class="bar-empty">████████████</span>  <span class="red">37%</span>', delay: 120 },
+  { text: '', delay: 500 },
+
+  // ── Third prompt: ledger ──
+  { html: '<span class="prompt-ok">⛧</span> <span class="prompt-path">~/labyrinth</span> <span class="prompt-chev">›</span> <span class="bone">ledger</span>', delay: 600 },
+  { text: '', delay: 100 },
+  { html: '  <span class="blood">▸ LEDGER</span>', delay: 120 },
+  { html: '  <span class="steel">SOULS:</span>   <span class="cold">247</span>', delay: 100 },
+  { html: '  <span class="steel">CHAIN:</span>   <span class="cold">main</span>', delay: 100 },
+  { html: '  <span class="steel">WOUNDS:</span>  <span class="cold">3 files</span>', delay: 100 },
+  { text: '', delay: 500 },
+
+  // ── Fourth prompt: failed command ──
+  { html: '<span class="prompt-ok">⛧</span> <span class="prompt-path">~/labyrinth</span> <span class="prompt-chev">›</span> <span class="bone">cat cenobite.log</span>', delay: 500 },
+  { html: '<span class="red">cat: cenobite.log: No such file or directory</span>', delay: 200 },
+  { text: '', delay: 100 },
+
+  // ── Fifth prompt: suffering ──
+  { html: '<span class="prompt-fail">⛧</span> <span class="prompt-path">~/labyrinth</span> <span class="prompt-chev">›</span> <span class="bone">suffering "THE BOX HAS BEEN OPENED"</span>', delay: 600 },
+  { text: '', delay: 100 },
+  { html: '  <span class="blood">╔════════════════════════════════════╗</span>', delay: 80 },
+  { html: '  <span class="blood">║</span>  <span class="red bold">⛧ THE BOX HAS BEEN OPENED</span>', delay: 120 },
+  { html: '  <span class="blood">╚════════════════════════════════════╝</span>', delay: 80 },
+  { text: '', delay: 600 },
+
+  // ── Final prompt with cursor ──
+  { html: '<span class="prompt-ok">⛧</span> <span class="prompt-path">~/labyrinth</span> <span class="prompt-chev">›</span> <span class="cursor-block"></span>', delay: 0, isFinal: true },
+];
+
+let totalDelay = 0;
+lines.forEach((line, i) => {
+  totalDelay += line.delay;
+  setTimeout(() => {
+    const div = document.createElement('div');
+    div.className = 'line';
+    div.style.animationDelay = '0s';
+    if (line.html) {
+      div.innerHTML = line.html;
+    } else {
+      div.innerHTML = '&nbsp;';
+    }
+    content.appendChild(div);
+    div.scrollIntoView({ block: 'end', behavior: 'instant' });
+  }, totalDelay);
+});
+</script>
+</body>
+</html>

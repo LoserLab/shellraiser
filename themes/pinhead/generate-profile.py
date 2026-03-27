@@ -36,7 +36,7 @@ colors = {
     "ANSIRedColor":            (0.706, 0.000, 0.000),  # #B40000 - blood
     "ANSIGreenColor":          (0.545, 0.271, 0.075),  # #8B4513 - rust
     "ANSIYellowColor":         (1.000, 0.392, 0.118),  # #FF641E - ember
-    "ANSIBlueColor":           (0.353, 0.333, 0.314),  # #5A5550 - ash
+    "ANSIBlueColor":           (0.392, 0.471, 0.588),  # #647896 - steel blue
     "ANSIMagentaColor":        (0.706, 0.000, 0.000),  # #B40000 - blood
     "ANSICyanColor":           (0.784, 0.667, 0.549),  # #C8AA8C - flesh
     "ANSIWhiteColor":          (0.863, 0.824, 0.745),  # #DCD2BE - bone
@@ -46,7 +46,7 @@ colors = {
     "ANSIBrightRedColor":      (1.000, 0.078, 0.078),  # #FF1414 - bright blood
     "ANSIBrightGreenColor":    (0.690, 0.380, 0.180),  # #B0612E - bright rust
     "ANSIBrightYellowColor":   (1.000, 0.500, 0.200),  # #FF8033 - bright ember
-    "ANSIBrightBlueColor":     (0.450, 0.420, 0.400),  # #736B66 - bright ash
+    "ANSIBrightBlueColor":     (0.549, 0.627, 0.745),  # #8CA0BE - bright steel
     "ANSIBrightMagentaColor":  (1.000, 0.200, 0.200),  # #FF3333 - bright blood
     "ANSIBrightCyanColor":     (0.863, 0.745, 0.627),  # #DCBEA0 - bright flesh
     "ANSIBrightWhiteColor":    (0.941, 0.918, 0.878),  # #F0EAE0 - bright bone

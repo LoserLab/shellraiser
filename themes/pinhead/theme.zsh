@@ -15,6 +15,8 @@ _TV_FLESH=$'\033[38;2;200;170;140m'
 _TV_BONE=$'\033[38;2;220;210;190m'
 _TV_RUST=$'\033[38;2;139;69;19m'
 _TV_EMBER=$'\033[38;2;255;100;30m'
+_TV_STEEL=$'\033[38;2;100;120;150m'
+_TV_COLD=$'\033[38;2;140;160;190m'
 _TV_ASH=$'\033[38;2;90;85;80m'
 _TV_DIM=$'\033[38;2;60;50;45m'
 _TV_VOID=$'\033[38;2;30;20;18m'
@@ -40,10 +42,10 @@ shellraiser_splash() {
     echo ""
     echo "  ${_TV_DIM}╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶${_TV_RESET}"
     echo ""
-    echo "  ${_TV_ASH}SOUL${_TV_RESET}     ${_TV_FLESH}$(whoami)${_TV_RESET}"
-    echo "  ${_TV_ASH}VESSEL${_TV_RESET}   ${_TV_FLESH}$(hostname -s)${_TV_RESET}"
-    echo "  ${_TV_ASH}REALM${_TV_RESET}    ${_TV_FLESH}$(sw_vers -productName 2>/dev/null) $(sw_vers -productVersion 2>/dev/null)${_TV_RESET}"
-    echo "  ${_TV_ASH}OPENED${_TV_RESET}   ${_TV_BLOOD}$(date '+%Y.%m.%d // %H:%M:%S')${_TV_RESET}"
+    echo "  ${_TV_STEEL}SOUL${_TV_RESET}     ${_TV_FLESH}$(whoami)${_TV_RESET}"
+    echo "  ${_TV_STEEL}VESSEL${_TV_RESET}   ${_TV_FLESH}$(hostname -s)${_TV_RESET}"
+    echo "  ${_TV_STEEL}REALM${_TV_RESET}    ${_TV_COLD}$(sw_vers -productName 2>/dev/null) $(sw_vers -productVersion 2>/dev/null)${_TV_RESET}"
+    echo "  ${_TV_STEEL}OPENED${_TV_RESET}   ${_TV_BLOOD}$(date '+%Y.%m.%d // %H:%M:%S')${_TV_RESET}"
     echo ""
     echo "  ${_TV_DIM}The box. You opened it. We came.${_TV_RESET}"
     echo ""
@@ -55,7 +57,7 @@ shellraiser_splash
 # ── Prompt ──
 # Puzzle box icon. Blood red path. Bone chevron. Dims on failure like the light leaving.
 PROMPT='%(?.%F{#B40000}⛧.%F{#3C3228}⛧)%f %F{#FF1414}%~%f %F{#DCD2BE}›%f '
-RPROMPT='%F{#3C322D}%*%f'
+RPROMPT='%F{#647896}%*%f'
 
 # ── Aliases: Horror Commands ──
 alias look='ls'
@@ -64,7 +66,7 @@ alias open_box='open .'
 alias descend='tree -L 2 2>/dev/null || find . -maxdepth 2 -type d'
 alias wander='cd'
 alias resurrect='source ~/.zshrc'
-alias flesh='echo "${_TV_RED}▸ VESSEL STATUS${_TV_RESET}"; echo "  CPU:    $(sysctl -n hw.ncpu) cores"; echo "  RAM:    $(( $(sysctl -n hw.memsize) / 1073741824 ))GB"; echo "  UPTIME: $(uptime | sed "s/.*up //" | sed "s/,.*load.*//")"'
+alias flesh='echo "${_TV_RED}▸ VESSEL STATUS${_TV_RESET}"; echo "  ${_TV_STEEL}CPU:${_TV_RESET}    ${_TV_COLD}$(sysctl -n hw.ncpu) cores${_TV_RESET}"; echo "  ${_TV_STEEL}RAM:${_TV_RESET}    ${_TV_COLD}$(( $(sysctl -n hw.memsize) / 1073741824 ))GB${_TV_RESET}"; echo "  ${_TV_STEEL}UPTIME:${_TV_RESET} ${_TV_COLD}$(uptime | sed "s/.*up //" | sed "s/,.*load.*//")"'
 alias torment='top'
 alias memories='history | tail -20'
 alias count='wc -l'
@@ -72,7 +74,7 @@ alias bind='git add -A && git commit'
 alias bury='git stash'
 alias unearth='git stash pop'
 alias possess='git checkout'
-alias ledger='echo "${_TV_BLOOD}▸ LEDGER${_TV_RESET}"; echo "  SOULS:   $(git rev-list --count HEAD 2>/dev/null || echo 0)"; echo "  CHAIN:   $(git branch --show-current 2>/dev/null || echo none)"; echo "  WOUNDS:  $(git status --short 2>/dev/null | wc -l | tr -d " ") files"'
+alias ledger='echo "${_TV_BLOOD}▸ LEDGER${_TV_RESET}"; echo "  ${_TV_STEEL}SOULS:${_TV_RESET}   ${_TV_COLD}$(git rev-list --count HEAD 2>/dev/null || echo 0)${_TV_RESET}"; echo "  ${_TV_STEEL}CHAIN:${_TV_RESET}   ${_TV_COLD}$(git branch --show-current 2>/dev/null || echo none)${_TV_RESET}"; echo "  ${_TV_STEEL}WOUNDS:${_TV_RESET}  ${_TV_COLD}$(git status --short 2>/dev/null | wc -l | tr -d " ") files${_TV_RESET}"'
 alias devour='git reset --hard HEAD'
 alias credits='echo "${_TV_BLOOD}▸ CREDITS${_TV_RESET}"; echo "  Theme: PINHEAD by heathen"; echo "  ${_TV_DIM}x.com/heathenft${_TV_RESET}"'
 
@@ -161,7 +163,7 @@ lament() {
 
 # Chains display (process list)
 chains() {
-    echo "${_TV_BLOOD}${_TV_BOLD}⛧ CHAINS${_TV_RESET}  ${_TV_DIM}(bound processes)${_TV_RESET}"
+    echo "${_TV_BLOOD}${_TV_BOLD}⛧ CHAINS${_TV_RESET}  ${_TV_STEEL}(bound processes)${_TV_RESET}"
     echo ""
     ps aux --sort=-%mem 2>/dev/null | head -8 || ps aux | sort -k 4 -r | head -8
     echo ""
