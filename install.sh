@@ -1,6 +1,6 @@
 #!/bin/bash
 # ╔══════════════════════════════════════════════╗
-# ║            termvibe installer                ║
+# ║           shellraiser installer              ║
 # ╚══════════════════════════════════════════════╝
 # Usage: ./install.sh [theme-name]
 # Example: ./install.sh 1up
@@ -8,10 +8,10 @@
 
 set -e
 
-TERMVIBE_DIR="$(cd "$(dirname "$0")" && pwd)"
+SR_DIR="$(cd "$(dirname "$0")" && pwd)"
 THEME_NAME="${1:-}"
-THEME_DIR="$TERMVIBE_DIR/themes/$THEME_NAME"
-BACKUP_DIR="$TERMVIBE_DIR/.backups/$(date +%Y%m%d_%H%M%S)"
+THEME_DIR="$SR_DIR/themes/$THEME_NAME"
+BACKUP_DIR="$SR_DIR/.backups/$(date +%Y%m%d_%H%M%S)"
 ZSHRC="$HOME/.zshrc"
 
 # ── Colors ──
@@ -34,7 +34,7 @@ if [[ -z "$THEME_NAME" ]]; then
     echo ""
     echo "  ${D}▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄${X}"
     echo "  ${D}█${G}░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░${D}█${X}"
-    echo "  ${D}█${G}░${X}  ${Y}${B}t e r m v i b e${X}  ${D}//  pick a vibe${X}          ${G}░${D}█${X}"
+    echo "  ${D}█${G}░${X}  ${Y}${B}s h e l l r a i s e r${X}  ${D}//  pick a theme${X}  ${G}░${D}█${X}"
     echo "  ${D}█${G}░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░${D}█${X}"
     echo "  ${D}▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀${X}"
     echo ""
@@ -53,7 +53,7 @@ if [[ -z "$THEME_NAME" ]]; then
         4|shibuya|SHIBUYA) THEME_NAME="shibuya" ;;
         *)
             # Try it as a direct theme name
-            if [[ -d "$TERMVIBE_DIR/themes/$choice" ]]; then
+            if [[ -d "$SR_DIR/themes/$choice" ]]; then
                 THEME_NAME="$choice"
             else
                 fail "Unknown theme: $choice"
@@ -61,7 +61,7 @@ if [[ -z "$THEME_NAME" ]]; then
             ;;
     esac
 
-    THEME_DIR="$TERMVIBE_DIR/themes/$THEME_NAME"
+    THEME_DIR="$SR_DIR/themes/$THEME_NAME"
 fi
 
 # ── Profile name (uppercase) ──
@@ -71,7 +71,7 @@ PROFILE_NAME=$(echo "$THEME_NAME" | tr '[:lower:]' '[:upper:]')
 echo ""
 echo "  ${D}▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄${X}"
 echo "  ${D}█${G}░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░${D}█${X}"
-echo "  ${D}█${G}░${X}  ${Y}${B}t e r m v i b e${X}  ${D}//  installing: ${Y}${THEME_NAME}${X}  ${G}░${D}█${X}"
+echo "  ${D}█${G}░${X}  ${Y}${B}s h e l l r a i s e r${X}  ${D}//  installing: ${Y}${THEME_NAME}${X}  ${G}░${D}█${X}"
 echo "  ${D}█${G}░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░${D}█${X}"
 echo "  ${D}▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀${X}"
 echo ""
@@ -100,7 +100,7 @@ else
 fi
 
 # Generate any missing profiles for other themes (for Shell > New Window menu)
-for theme_entry in "$TERMVIBE_DIR"/themes/*/; do
+for theme_entry in "$SR_DIR"/themes/*/; do
     local_name=$(basename "$theme_entry")
     local_profile="$theme_entry/${local_name}.terminal"
     if [[ ! -f "$local_profile" ]] && [[ -f "$theme_entry/generate-profile.py" ]]; then
@@ -130,7 +130,7 @@ ok "Saved current profile: $CURRENT_PROFILE"
 step "Importing Terminal.app profiles..."
 
 # Import all theme profiles so they appear in Shell > New Window
-for theme_entry in "$TERMVIBE_DIR"/themes/*/; do
+for theme_entry in "$SR_DIR"/themes/*/; do
     local_name=$(basename "$theme_entry")
     local_profile="$theme_entry/${local_name}.terminal"
     if [[ -f "$local_profile" ]]; then
@@ -150,15 +150,15 @@ ok "Set '$PROFILE_NAME' as default profile"
 step "Installing shell theme..."
 
 THEME_ZSH="$THEME_DIR/theme.zsh"
-source "$TERMVIBE_DIR/lib/zshrc.sh"
+source "$SR_DIR/lib/zshrc.sh"
 
-# Remove any existing termvibe block
-if termvibe_remove_block "$ZSHRC"; then
-    ok "Removed previous termvibe config"
+# Remove any existing shellraiser block
+if shellraiser_remove_block "$ZSHRC"; then
+    ok "Removed previous shellraiser config"
 fi
 
 # Append theme sourcing
-termvibe_write_block "$TERMVIBE_DIR" "$THEME_NAME" "$THEME_ZSH" "$ZSHRC"
+shellraiser_write_block "$SR_DIR" "$THEME_NAME" "$THEME_ZSH" "$ZSHRC"
 ok "Added theme to .zshrc"
 
 # ── Determine help command name ──
@@ -178,5 +178,5 @@ echo "  ${D}Close and reopen Terminal to start.${X}"
 echo "  ${D}Or run: ${G}source ~/.zshrc${D} to load now.${X}"
 echo ""
 echo "  ${D}Type ${G}${HELP_CMD}${D} for a list of commands.${X}"
-echo "  ${D}Type ${G}$TERMVIBE_DIR/uninstall.sh${D} to revert.${X}"
+echo "  ${D}Type ${G}$SR_DIR/uninstall.sh${D} to revert.${X}"
 echo ""

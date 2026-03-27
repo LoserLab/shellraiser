@@ -1,12 +1,12 @@
 # ╔══════════════════════════════════════════════╗
-# ║             NEON — termvibe                 ║
+# ║             NEON — shellraiser                 ║
 # ╚══════════════════════════════════════════════╝
 # Shell theme: prompt, splash screen, aliases, utilities
 # Aesthetic: cyberpunk, hacker, neon-lit terminal
 
 # ── Guard: only load once per shell ──
-[[ -n "$TERMVIBE_LOADED" ]] && return
-export TERMVIBE_LOADED=1
+[[ -n "$SHELLRAISER_LOADED" ]] && return
+export SHELLRAISER_LOADED=1
 
 # ── Colors ──
 _TV_CYAN=$'\033[38;2;0;255;254m'
@@ -21,7 +21,7 @@ _TV_RESET=$'\033[0m'
 _TV_BOLD=$'\033[1m'
 
 # ── Splash Screen ──
-termvibe_splash() {
+shellraiser_splash() {
     clear
     echo ""
     echo "${_TV_DIM}  ┌──────────────────────────────────────────────────────┐${_TV_RESET}"
@@ -47,7 +47,7 @@ termvibe_splash() {
 }
 
 # Show splash on new interactive shell
-termvibe_splash
+shellraiser_splash
 
 # ── Prompt ──
 # Lambda bracket, yellow path, pink chevron. Red lambda on failure.

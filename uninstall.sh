@@ -1,12 +1,12 @@
 #!/bin/bash
 # ╔══════════════════════════════════════════════╗
-# ║           termvibe uninstaller               ║
+# ║          shellraiser uninstaller             ║
 # ╚══════════════════════════════════════════════╝
 
 set -e
 
-TERMVIBE_DIR="$(cd "$(dirname "$0")" && pwd)"
-BACKUP_DIR="$TERMVIBE_DIR/.backups"
+SR_DIR="$(cd "$(dirname "$0")" && pwd)"
+BACKUP_DIR="$SR_DIR/.backups"
 ZSHRC="$HOME/.zshrc"
 
 G=$'\033[38;2;51;255;0m'
@@ -19,20 +19,20 @@ step() { echo "  ${G}▸${X} $1"; }
 ok()   { echo "  ${G}  ✓${X} ${D}$1${X}"; }
 
 # Detect current theme
-CURRENT_THEME=$(grep 'TERMVIBE_THEME=' "$ZSHRC" 2>/dev/null | head -1 | sed 's/.*TERMVIBE_THEME="//' | sed 's/".*//' || echo "unknown")
+CURRENT_THEME=$(grep 'SHELLRAISER_THEME=' "$ZSHRC" 2>/dev/null | head -1 | sed 's/.*SHELLRAISER_THEME="//' | sed 's/".*//' || echo "unknown")
 
 echo ""
-echo "  ${Y}UNINSTALLING TERMVIBE${X}  ${D}(theme: ${CURRENT_THEME})${X}"
+echo "  ${Y}UNINSTALLING SHELLRAISER${X}  ${D}(theme: ${CURRENT_THEME})${X}"
 echo ""
 
-# ── Remove termvibe block from .zshrc ──
+# ── Remove shellraiser block from .zshrc ──
 step "Removing theme from .zshrc..."
-source "$TERMVIBE_DIR/lib/zshrc.sh"
+source "$SR_DIR/lib/zshrc.sh"
 
-if termvibe_remove_block "$ZSHRC"; then
-    ok "Removed termvibe config"
+if shellraiser_remove_block "$ZSHRC"; then
+    ok "Removed shellraiser config"
 else
-    ok "No termvibe config found in .zshrc"
+    ok "No shellraiser config found in .zshrc"
 fi
 
 # ── Restore Terminal.app profile ──

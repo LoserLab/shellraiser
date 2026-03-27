@@ -1,13 +1,13 @@
 #!/bin/bash
 # ╔══════════════════════════════════════════════╗
-# ║          termvibe — theme switcher           ║
+# ║        shellraiser — theme switcher          ║
 # ╚══════════════════════════════════════════════╝
-# Usage: termvibe [theme-name]
+# Usage: shellraiser [theme-name]
 # Switch themes without reinstalling.
 
 set -e
 
-TERMVIBE_DIR="$(cd "$(dirname "$0")" && pwd)"
+SR_DIR="$(cd "$(dirname "$0")" && pwd)"
 THEME_NAME="${1:-}"
 ZSHRC="$HOME/.zshrc"
 
@@ -25,10 +25,10 @@ ok()   { echo "  ${G}✓${X} ${D}$1${X}"; }
 
 # ── No args: show current theme + available themes ──
 if [[ -z "$THEME_NAME" ]]; then
-    CURRENT=$(grep 'TERMVIBE_THEME=' "$ZSHRC" 2>/dev/null | head -1 | sed 's/.*TERMVIBE_THEME="//' | sed 's/".*//' || echo "none")
+    CURRENT=$(grep 'SHELLRAISER_THEME=' "$ZSHRC" 2>/dev/null | head -1 | sed 's/.*SHELLRAISER_THEME="//' | sed 's/".*//' || echo "none")
 
     echo ""
-    echo "  ${Y}${B}t e r m v i b e${X}"
+    echo "  ${Y}${B}s h e l l r a i s e r${X}"
     echo ""
     echo "  ${D}current:${X} ${G}${CURRENT}${X}"
     echo ""
@@ -38,13 +38,13 @@ if [[ -z "$THEME_NAME" ]]; then
     echo "    ${C}neon${X}      ${D}cyberpunk${X}"
     echo "    ${P}shibuya${X}   ${D}vaporwave${X}"
     echo ""
-    echo "  ${D}switch:${X} ${G}termvibe <theme-name>${X}"
+    echo "  ${D}switch:${X} ${G}shellraiser <theme-name>${X}"
     echo ""
     exit 0
 fi
 
 # ── Validate theme ──
-THEME_DIR="$TERMVIBE_DIR/themes/$THEME_NAME"
+THEME_DIR="$SR_DIR/themes/$THEME_NAME"
 [[ -d "$THEME_DIR" ]] || fail "Unknown theme: $THEME_NAME (check themes/ directory)"
 [[ -f "$THEME_DIR/theme.zsh" ]] || fail "Theme '$THEME_NAME' is missing theme.zsh"
 
@@ -72,9 +72,9 @@ else
 fi
 
 # ── Update .zshrc ──
-source "$TERMVIBE_DIR/lib/zshrc.sh"
-termvibe_remove_block "$ZSHRC"
-termvibe_write_block "$TERMVIBE_DIR" "$THEME_NAME" "$THEME_ZSH" "$ZSHRC"
+source "$SR_DIR/lib/zshrc.sh"
+shellraiser_remove_block "$ZSHRC"
+shellraiser_write_block "$SR_DIR" "$THEME_NAME" "$THEME_ZSH" "$ZSHRC"
 ok "Switched to ${THEME_NAME}"
 
 echo ""

@@ -1,11 +1,11 @@
 # ╔══════════════════════════════════════════════╗
-# ║              1UP — termvibe                  ║
+# ║              1UP — shellraiser                  ║
 # ╚══════════════════════════════════════════════╝
 # Shell theme: prompt, splash screen, aliases, utilities
 
 # ── Guard: only load once per shell ──
-[[ -n "$TERMVIBE_LOADED" ]] && return
-export TERMVIBE_LOADED=1
+[[ -n "$SHELLRAISER_LOADED" ]] && return
+export SHELLRAISER_LOADED=1
 
 # ── Colors ──
 _TV_GREEN=$'\033[38;2;51;255;0m'
@@ -18,7 +18,7 @@ _TV_RESET=$'\033[0m'
 _TV_BOLD=$'\033[1m'
 
 # ── Splash Screen ──
-termvibe_splash() {
+shellraiser_splash() {
     clear
     echo ""
     echo "${_TV_DIM}    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄${_TV_RESET}"
@@ -42,7 +42,7 @@ termvibe_splash() {
 }
 
 # Show splash on new interactive shell
-termvibe_splash
+shellraiser_splash
 
 # ── Prompt ──
 # Three hearts = lives. All green when last command succeeded.

@@ -1,12 +1,12 @@
 # ╔══════════════════════════════════════════════╗
-# ║             MUJI — termvibe                 ║
+# ║             MUJI — shellraiser                 ║
 # ╚══════════════════════════════════════════════╝
 # Shell theme: prompt, splash screen, aliases, utilities
 # Aesthetic: minimalist, warm, calm — like a quiet morning
 
 # ── Guard: only load once per shell ──
-[[ -n "$TERMVIBE_LOADED" ]] && return
-export TERMVIBE_LOADED=1
+[[ -n "$SHELLRAISER_LOADED" ]] && return
+export SHELLRAISER_LOADED=1
 
 # ── Colors ──
 _TV_CREAM=$'\033[38;2;232;220;200m'
@@ -20,7 +20,7 @@ _TV_BOLD=$'\033[1m'
 _TV_ITALIC=$'\033[3m'
 
 # ── Splash Screen ──
-termvibe_splash() {
+shellraiser_splash() {
     clear
     echo ""
     echo ""
@@ -46,7 +46,7 @@ termvibe_splash() {
 }
 
 # Show splash on new interactive shell
-termvibe_splash
+shellraiser_splash
 
 # ── Prompt ──
 # Cloud icon, path, sage chevron. Rose cloud on failure.

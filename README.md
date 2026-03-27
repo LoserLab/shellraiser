@@ -1,8 +1,8 @@
-# termvibe
+# shellraiser
 
-Terminal themes that actually have a vibe. Four handcrafted aesthetics for macOS Terminal.app. Each one comes with custom colors, a splash screen, themed command aliases, and built-in utilities.
+Terminal themes that actually go hard. Four handcrafted aesthetics for macOS Terminal.app. Each one comes with custom colors, a splash screen, themed command aliases, and built-in utilities.
 
-Pick a vibe. Open a new terminal. Feel something.
+Pick a theme. Open a new terminal. Feel something.
 
 ## The Themes
 
@@ -16,13 +16,13 @@ Warm cream on paper dark. A coffee cup splash screen. Cloud prompt. Everything i
 Neon cyan and hot pink on deep blue. Boot sequence splash. Lambda prompt. Hacker-flavored commands: `scan`, `probe`, `netscan`, `diagnostics`, `alert`.
 
 **SHIBUYA** // vaporwave
-Pink, cyan, lilac on deep purple. Japanese text splash. Sunset vibes: `drift`, `radio`, `vibes`, `palm`, `dream`.
+Pink, cyan, lilac on deep purple. Japanese text splash. Sunset aesthetics: `drift`, `radio`, `vibes`, `palm`, `dream`.
 
 ## Install
 
 ```bash
-git clone https://github.com/termvibe/termvibe.git
-cd termvibe
+git clone https://github.com/LoserLab/shellraiser.git
+cd shellraiser
 ./install.sh
 ```
 
@@ -38,13 +38,13 @@ Or skip the picker:
 
 ## Switch Themes
 
-After installing, the `termvibe` command is available from anywhere:
+After installing, the `shellraiser` command is available from anywhere:
 
 ```bash
-termvibe shibuya
+shellraiser shibuya
 ```
 
-This swaps your shell theme, prompt, aliases, and Terminal.app default profile. Run `termvibe` with no arguments to see your current theme and what's available.
+This swaps your shell theme, prompt, aliases, and Terminal.app default profile. Run `shellraiser` with no arguments to see your current theme and what's available.
 
 You can also switch via Terminal.app's menu: **Shell > New Window** lists all four themes.
 
@@ -54,7 +54,7 @@ You can also switch via Terminal.app's menu: **Shell > New Window** lists all fo
 ./uninstall.sh
 ```
 
-Restores your previous Terminal.app profile and removes termvibe from `.zshrc`. Your original config is always backed up.
+Restores your previous Terminal.app profile and removes shellraiser from `.zshrc`. Your original config is always backed up.
 
 ## Commands
 
@@ -87,7 +87,7 @@ Each theme is two files:
 1. A **.terminal profile** that sets colors, font, cursor, and window size in Terminal.app
 2. A **theme.zsh** that adds the prompt, splash screen, aliases, and utility functions
 
-The installer backs up your existing config, imports all profiles into Terminal.app, sources your chosen theme in `.zshrc`, and adds a `termvibe` command for switching later. Nothing is installed globally. Uninstall removes it cleanly.
+The installer backs up your existing config, imports all profiles into Terminal.app, sources your chosen theme in `.zshrc`, and adds a `shellraiser` command for switching later. Nothing is installed globally. Uninstall removes it cleanly.
 
 ## Previews
 
