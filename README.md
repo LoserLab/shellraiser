@@ -1,22 +1,24 @@
 # shellraiser
 
-Terminal themes that actually go hard. Four handcrafted aesthetics for macOS Terminal.app. Each one comes with custom colors, a splash screen, themed command aliases, and built-in utilities.
+Your terminal is boring. Fix that.
 
-Pick a theme. Open a new terminal. Feel something.
+Four themed shells for macOS Terminal.app. Each one rewires your prompt, colors, splash screen, and commands into something that actually looks like you give a damn.
+
+No electron apps. No config files to babysit. Just run the installer and pick your poison.
 
 ## The Themes
 
 **1UP** // retro arcade
-Phosphor green on CRT dark. Your prompt has three hearts (lives). Git commits show as HI-SCORE. Commands are game moves: `save`, `quickload`, `bossfight`, `rage`.
+Phosphor green on pitch black. Three hearts for a prompt. Your git commits are a HI-SCORE. Commands named like a game because your terminal should feel like one: `save`, `quickload`, `bossfight`, `rage`.
 
 **MUJI** // minimalist
-Warm cream on paper dark. A coffee cup splash screen. Cloud prompt. Everything is quiet and intentional: `gather`, `wellness`, `notice`, `countdown`.
+Warm cream on dark paper. Coffee cup splash. Cloud prompt. For the person who wants their terminal to feel like a quiet morning with a pour-over. `gather`, `wellness`, `notice`, `countdown`.
 
 **NEON** // cyberpunk
-Neon cyan and hot pink on deep blue. Boot sequence splash. Lambda prompt. Hacker-flavored commands: `scan`, `probe`, `netscan`, `diagnostics`, `alert`.
+Cyan and hot pink on void blue. Boot sequence. Lambda prompt. Your terminal pretends it's jacked into a mainframe. `scan`, `probe`, `netscan`, `diagnostics`, `alert`.
 
 **SHIBUYA** // vaporwave
-Pink, cyan, lilac on deep purple. Japanese text splash. Sunset aesthetics: `drift`, `radio`, `vibes`, `palm`, `dream`.
+Pink, lilac, cyan on deep purple. Japanese text splash. Palm trees. Sunset gradient ASCII. Pure aesthetic overload. `drift`, `radio`, `vibes`, `palm`, `dream`.
 
 ## Install
 
@@ -26,27 +28,27 @@ cd shellraiser
 ./install.sh
 ```
 
-That's it. The installer shows you all four themes, you pick one, and it sets everything up. All themes get imported into Terminal.app so you can also switch via **Shell > New Window** in the menu bar.
+Picker shows all four. Choose one. Done.
 
-Or skip the picker:
+Skip the menu if you already know what you want:
 
 ```bash
 ./install.sh neon
 ```
 
-**Requirements:** macOS with Terminal.app and zsh (default since Catalina).
+All four profiles get loaded into Terminal.app. Switch anytime from **Shell > New Window** in the menu bar.
+
+**Requires:** macOS, Terminal.app, zsh.
 
 ## Switch Themes
 
-After installing, the `shellraiser` command is available from anywhere:
+`shellraiser` command works from anywhere after install:
 
 ```bash
 shellraiser shibuya
 ```
 
-This swaps your shell theme, prompt, aliases, and Terminal.app default profile. Run `shellraiser` with no arguments to see your current theme and what's available.
-
-You can also switch via Terminal.app's menu: **Shell > New Window** lists all four themes.
+No args shows your current theme and what's available.
 
 ## Uninstall
 
@@ -54,11 +56,11 @@ You can also switch via Terminal.app's menu: **Shell > New Window** lists all fo
 ./uninstall.sh
 ```
 
-Restores your previous Terminal.app profile and removes shellraiser from `.zshrc`. Your original config is always backed up.
+Puts everything back exactly how it was. Your old config is backed up.
 
 ## Commands
 
-Every theme has its own help command:
+Each theme has its own help:
 
 ```
 gamehelp      # 1UP
@@ -67,7 +69,7 @@ neonhelp      # NEON
 shibuyahelp   # SHIBUYA
 ```
 
-All themes cover the same functionality, just named to match the aesthetic:
+Same functionality, different names. Because a cyberpunk terminal shouldn't call things the same as a minimalist one.
 
 | | 1UP | MUJI | NEON | SHIBUYA |
 |---|---|---|---|---|
@@ -82,16 +84,16 @@ All themes cover the same functionality, just named to match the aesthetic:
 
 ## How It Works
 
-Each theme is two files:
+Two files per theme:
 
-1. A **.terminal profile** that sets colors, font, cursor, and window size in Terminal.app
-2. A **theme.zsh** that adds the prompt, splash screen, aliases, and utility functions
+1. **.terminal profile** handles colors, font, cursor, window size
+2. **theme.zsh** handles prompt, splash screen, aliases, utilities
 
-The installer backs up your existing config, imports all profiles into Terminal.app, sources your chosen theme in `.zshrc`, and adds a `shellraiser` command for switching later. Nothing is installed globally. Uninstall removes it cleanly.
+Installer backs up your config, imports all profiles into Terminal.app, sources your theme in `.zshrc`, adds the `shellraiser` command. Nothing installed globally. Uninstall nukes it clean.
 
 ## Previews
 
-Open any file in `preview/` in a browser to see animated demos of each theme.
+Open any file in `preview/` in a browser to see the themes animate.
 
 ## Author
 

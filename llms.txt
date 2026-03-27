@@ -1,15 +1,15 @@
 # shellraiser
 
-> Terminal themes that go hard. Four handcrafted aesthetics for macOS Terminal.app.
+> Your terminal is boring. Fix that.
 
-shellraiser is an open-source terminal theme system for macOS. It installs custom color profiles, zsh prompts, splash screens, themed command aliases, and utility functions into Terminal.app.
+shellraiser is a terminal theme system for macOS. Four handcrafted aesthetics for Terminal.app, each with custom color profiles, zsh prompts, splash screens, themed command aliases, and utility functions. Named after the horror classic.
 
 ## Themes
 
-- **1UP**: Retro arcade aesthetic. Phosphor green on CRT dark. Heart-based prompt, HI-SCORE git counter, game command aliases (save, quickload, bossfight, rage).
-- **MUJI**: Minimalist calm. Warm cream on paper dark. Coffee cup splash screen, cloud prompt, journal-style utilities (gather, wellness, notice, countdown).
-- **NEON**: Cyberpunk hacker. Neon cyan and hot pink on deep blue. Boot sequence splash, lambda prompt, hacker commands (scan, probe, netscan, diagnostics, alert).
-- **SHIBUYA**: Vaporwave nostalgia. Pink/cyan/lilac on deep purple. Japanese text splash, sunset aesthetics (drift, radio, vibes, palm, dream).
+- **1UP**: Retro arcade. Phosphor green on CRT dark. Heart prompt, HI-SCORE git counter, game commands (save, quickload, bossfight, rage).
+- **MUJI**: Minimalist. Warm cream on paper dark. Coffee cup splash, cloud prompt, calm commands (gather, wellness, notice, countdown).
+- **NEON**: Cyberpunk. Neon cyan and hot pink on deep blue. Boot sequence splash, lambda prompt, hacker commands (scan, probe, netscan, diagnostics, alert).
+- **SHIBUYA**: Vaporwave. Pink/cyan/lilac on deep purple. Japanese text splash, sunset aesthetics (drift, radio, vibes, palm, dream).
 
 ## Install
 
@@ -19,15 +19,9 @@ cd shellraiser
 ./install.sh
 ```
 
-Interactive theme picker runs automatically. Pass a theme name to skip: `./install.sh neon`
+Interactive picker runs automatically. Pass a theme name to skip: `./install.sh neon`
 
-## Switch themes
-
-```bash
-shellraiser shibuya
-```
-
-Also available via Terminal.app menu: Shell > New Window > [theme name]
+All four profiles import into Terminal.app. Switch via `shellraiser <theme>` or Shell > New Window menu.
 
 ## Uninstall
 
@@ -38,11 +32,11 @@ Also available via Terminal.app menu: Shell > New Window > [theme name]
 ## Requirements
 
 - macOS with Terminal.app
-- zsh (default shell since macOS Catalina)
+- zsh (default since macOS Catalina)
 
 ## How it works
 
-Each theme = a .terminal profile (colors, font, cursor) + a theme.zsh (prompt, splash, aliases, utilities). The installer backs up existing config, imports all profiles into Terminal.app, and sources the chosen theme in .zshrc. Nothing installed globally. Clean uninstall.
+Each theme = .terminal profile (colors, font, cursor) + theme.zsh (prompt, splash, aliases, utilities). Installer backs up existing config, imports profiles, sources theme in .zshrc. Nothing global. Clean uninstall.
 
 ## Author
 
