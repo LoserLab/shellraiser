@@ -4,7 +4,7 @@
 # ╚══════════════════════════════════════════════╝
 # Usage: ./install.sh [theme-name]
 # Example: ./install.sh 1up
-# Available themes: 1up, muji, neon, shibuya
+# Available themes: 1up, muji, neon, pinhead, shibuya
 
 set -e
 
