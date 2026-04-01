@@ -9,7 +9,7 @@ No electron apps. No config files to babysit. Just run the installer and pick yo
 ## The Themes
 
 **PINHEAD** // horror
-Blood red on void black. The flagship. Puzzle box ASCII art. Bone white text. Commands named after suffering: `bind`, `devour`, `torment`, `suffering`, `lament`. "We have such sights to show you."
+Blood red on void black. The flagship. Puzzle box ASCII art on launch. Bone white text on void. Commands named after suffering: `bind`, `devour`, `torment`, `lament`, `chains`, `suffering`. Puzzle box prompt (⛧). "We have such sights to show you."
 
 **1UP** // retro arcade
 Phosphor green on pitch black. Three hearts for a prompt. Your git commits are a HI-SCORE. Commands named like a game because your terminal should feel like one: `save`, `quickload`, `bossfight`, `rage`.
@@ -78,13 +78,26 @@ Same functionality, different names. Because a horror terminal shouldn't call th
 | | PINHEAD | 1UP | MUJI | NEON | SHIBUYA |
 |---|---|---|---|---|---|
 | List files | `look` | `look` | `look` | `scan` | `look` |
+| List detailed | `examine` | | | | |
+| Dir tree | `descend` | | | | |
 | Open Finder | `open_box` | `loot` | `gather` | `extract` | `open_here` |
 | Change dir | `wander` | `warp` | `go` | `jack` | `drift` |
+| Reload shell | `resurrect` | | | | |
 | Git commit | `bind` | `save` | `save` | `commit` | `save` |
+| Git stash | `bury` | | | | |
+| Git stash pop | `unearth` | | | | |
+| Git checkout | `possess` | | | | |
 | Git status | `ledger` | `score` | `status` | `gitstat` | `gitstatus` |
+| Git reset | `devour` | | | | |
 | System info | `flesh` | `hp` | `sip` | `sysinfo` | `specs` |
 | Health bars | `pain` | `stats` | `wellness` | `diagnostics` | `vibes` |
+| Processes | `chains` | | | | |
+| Process monitor | `torment` | | | | |
+| History | `memories` | | | | |
 | Timer | `countdown` | `countdown` | `countdown` | `countdown` | `countdown` |
+| Notification | `suffering` | | | | |
+| Puzzle box | `lament` | | | | |
+| Credits | `credits` | | | | |
 
 ## How It Works
 
